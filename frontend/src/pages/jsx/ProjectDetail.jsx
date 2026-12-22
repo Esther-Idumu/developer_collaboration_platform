@@ -1,18 +1,18 @@
 import { useCallback, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import { useFetch } from "../hooks/useFetch";
-import { getProject, saveProject, unsaveProject } from "../api/endpoints";
-import { APPLICATION_STATUS_LABELS } from "../utils/applications";
-import { displayLink, githubHandle } from "../utils/links";
-import { timeAgo } from "../utils/time";
-import PageHeader from "../components/PageHeader/PageHeader";
-import ApplyModal from "../components/ApplyModal/ApplyModal";
-import Avatar from "../components/ui/Avatar/Avatar";
-import Button from "../components/ui/Button/Button";
-import SkillTag from "../components/ui/SkillTag/SkillTag";
-import StatusPill from "../components/ui/StatusPill/StatusPill";
-import "./ProjectDetail.css";
+import { useAuth } from "../../context/AuthContext";
+import { useFetch } from "../../hooks/useFetch";
+import { getProject, saveProject, unsaveProject } from "../../api/endpoints";
+import { APPLICATION_STATUS_LABELS } from "../../utils/applications";
+import { displayLink, githubHandle } from "../../utils/links";
+import { timeAgo } from "../../utils/time";
+import PageHeader from "../../components/PageHeader/PageHeader";
+import ApplyModal from "../../components/ApplyModal/ApplyModal";
+import Avatar from "../../components/ui/Avatar/Avatar";
+import Button from "../../components/ui/Button/Button";
+import SkillTag from "../../components/ui/SkillTag/SkillTag";
+import StatusPill from "../../components/ui/StatusPill/StatusPill";
+import "../css/ProjectDetail.css";
 
 function parseDescription(text) {
     return text

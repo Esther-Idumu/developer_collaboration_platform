@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Brand, ProjectPreview, MessagesPreview } from "../components/PublicPreview";
-import ApplicationStatusPill from "../components/ui/ApplicationStatusPill/ApplicationStatusPill";
-import "./Landing.css";
+import { Brand, ProjectPreview, MessagesPreview } from "../../components/PublicPreview";
+import ApplicationStatusPill from "../../components/ui/ApplicationStatusPill/ApplicationStatusPill";
+import "../css/Landing.css";
 
 const sections = [
     ["discover", "Discover projects"],

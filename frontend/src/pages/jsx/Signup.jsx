@@ -1,8 +1,8 @@
-import { Brand, ProjectPreview } from "../components/PublicPreview";
+import { Brand, ProjectPreview } from "../../components/PublicPreview";
 import { useState } from "react";
-import { API_URL } from "../api/client";
+import { API_URL } from "../../api/client";
 import { useNavigate } from "react-router-dom";
-import "./Signup.css";
+import "../css/Signup.css";
 
 function Signup() {
 

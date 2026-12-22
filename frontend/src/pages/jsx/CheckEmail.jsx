@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { API_URL } from "../api/client";
+import { API_URL } from "../../api/client";
 import { useLocation, useNavigate } from "react-router-dom";
-import "./CheckEmail.css";
+import "../css/CheckEmail.css";
 
 function CheckEmail() {
 

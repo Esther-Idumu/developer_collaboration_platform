@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { API_URL } from "../api/client";
+import { API_URL } from "../../api/client";
 import { useParams, useNavigate } from "react-router-dom";
-import "./VerifyEmail.css"
+import "../css/VerifyEmail.css"
 
 function VerifyEmail() {
 

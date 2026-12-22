@@ -1,10 +1,10 @@
-import { Brand, MessagesPreview } from "../components/PublicPreview";
+import { Brand, MessagesPreview } from "../../components/PublicPreview";
 
 import { useState } from "react";
-import { API_URL } from "../api/client";
+import { API_URL } from "../../api/client";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import "./Login.css";
+import { useAuth } from "../../context/AuthContext";
+import "../css/Login.css";
 
 function Login() {
     const navigate = useNavigate();

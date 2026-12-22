@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import Tabs from "../components/Tab/Tabs";
-import SearchInput from "../components/SearchInput/SearchInput";
-import MyProjectCard from "../components/MyProjectCard/MyProjectCard";
-import Button from "../components/ui/Button/Button";
-import { useFetch } from "../hooks/useFetch";
-import { getMyProjects, getSavedProjects, unsaveProject } from "../api/endpoints";
-import "./MyProjects.css";
+import Tabs from "../../components/Tab/Tabs";
+import SearchInput from "../../components/SearchInput/SearchInput";
+import MyProjectCard from "../../components/MyProjectCard/MyProjectCard";
+import Button from "../../components/ui/Button/Button";
+import { useFetch } from "../../hooks/useFetch";
+import { getMyProjects, getSavedProjects, unsaveProject } from "../../api/endpoints";
+import "../css/MyProjects.css";
 
 const TABS = [
     { id: "all", label: "All" },
