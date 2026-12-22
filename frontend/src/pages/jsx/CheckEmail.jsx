@@ -1,3 +1,4 @@
+import Brand from "../../components/Brand/Brand";
 import { useState } from "react";
 import { API_URL } from "../../api/client";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -77,9 +78,7 @@ function CheckEmail() {
 
             <div className="check-email-card">
 
-                <a href="/" className="check-email-brand">
-                    <span>Dev</span>Link
-                </a>
+                <Brand />
 
                 <div className="check-email-icon">
                     <svg

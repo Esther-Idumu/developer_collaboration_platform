@@ -141,28 +141,6 @@ p {
   --primary-blue-dark: var(--indigo-hover);
 }
 
-:is(.landing, .login-page, .signup-page) .dl-brand {
-    display: inline-block;
-    white-space: nowrap;
-    font-weight: 700;
-    font-size: 23px;
-    letter-spacing: -1px;
-    color: var(--text);
-}
-
-.dl-brand svg, .dl-brand span {
-    color: var(--indigo-accent);
-}
-
-.dl-brand svg {
-    width: auto;
-    height: .7em;
-    height: 1cap;
-    vertical-align: baseline;
-    margin-right: .02em;
-}
-
-
 :is(.login-page, .signup-page) .dl-brand {
     margin-bottom: 28px;
 }
@@ -263,9 +241,6 @@ p {
     color: var(--indigo-accent);
 }
 
-@media (max-width: 520px) {
-    :is(.landing, .login-page, .signup-page) .dl-brand { font-size: 20px; }
-}
 
 /* Project and team previews */
 .dl-row, .dl-members, .dl-skills, .dl-reply, .dl-note {

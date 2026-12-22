@@ -4,7 +4,7 @@
     --inset: max(7vw, (100% - var(--content-width)) / 2);
 }
 
-.landing a {
+.landing a:where(:not(.dl-brand)) {
     font-size: 15px;
     font-weight: 600;
 }

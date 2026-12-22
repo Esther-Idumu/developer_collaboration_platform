@@ -18,18 +18,8 @@
     box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
 }
 
-.verify-email-brand {
-    display: inline-block;
+.verify-email-card .dl-brand {
     margin-bottom: 42px;
-    color: var(--text);
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    text-decoration: none;
-}
-
-.verify-email-brand span {
-    color: var(--primary-blue);
 }
 
 .verify-icon {

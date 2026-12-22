@@ -1,4 +1,5 @@
-import { Brand, ProjectPreview } from "../../components/PublicPreview";
+import Brand from "../../components/Brand/Brand";
+import { ProjectPreview } from "../../components/PublicPreview";
 import { useState } from "react";
 import { API_URL } from "../../api/client";
 import { useNavigate } from "react-router-dom";

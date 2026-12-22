@@ -1,0 +1,25 @@
+.dl-brand {
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--text);
+    font: 700 23px/1.2 var(--font-family);
+    letter-spacing: -0.04em;
+}
+
+.dl-brand svg,
+.dl-brand span {
+    color: var(--indigo-accent);
+}
+
+.dl-brand svg {
+    width: auto;
+    height: 0.81em;
+    /* Enlarge the mark upward from the same baseline as the L. */
+    height: 1.16cap;
+    vertical-align: baseline;
+    margin-right: 0.02em;
+}
+
+@media (max-width: 520px) {
+    .dl-brand { font-size: 20px; }
+}
