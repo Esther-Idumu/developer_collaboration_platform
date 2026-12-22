@@ -1,3 +1,4 @@
+import { Brand, ProjectPreview } from "../components/PublicPreview";
 import { useState } from "react";
 import { API_URL } from "../api/client";
 import { useNavigate } from "react-router-dom";
@@ -91,9 +92,7 @@ function Signup() {
 
                 <div className="signup-form-container">
 
-                    <a href="/" className="signup-brand">
-                        <span>Dev</span>Link
-                    </a>
+                    <Brand />
 
                     <div className="signup-heading">
 
@@ -312,65 +311,13 @@ function Signup() {
 
             </section>
 
-            {/* right side - DevLink visual */}
-            <section className="signup-visual">
-
-                <div className="visual-content">
-
-                    <h2>
-                        Find the right people
-                        <span> for your next project.</span>
-                    </h2>
-
-                    <div className="signup-project-preview">
-
-                        <div className="preview-header">
-                            <span className="status-dot"></span>
-                            <span>OPEN FOR COLLABORATION</span>
-                        </div>
-
-                        <h3>AI Study Assistant</h3>
-
-                        <p>
-                            An intelligent study platform that helps students
-                            organize and improve their learning.
-                        </p>
-
-                        <div className="tech-stack">
-                            <span>React</span>
-                            <span>Django</span>
-                            <span>PostgreSQL</span>
-                        </div>
-
-                        <div className="preview-footer">
-
-                            <div className="avatars">
-                                <span>JD</span>
-                                <span>AM</span>
-                                <span>+2</span>
-                            </div>
-
-                            <span>2 roles open</span>
-
-                        </div>
-
-                    </div>
-
-                    <div className="visual-card developer-mini-card">
-
-                        <div className="mini-avatar">AM</div>
-
-                        <div>
-                            <strong>Frontend Developer</strong>
-                            <small>Ready to collaborate</small>
-                        </div>
-
-                        <span className="online-dot"></span>
-
-                    </div>
-
+            <section className="auth-visual" aria-label="DevLink preview">
+                <h2>
+                    Find the right people <span>for your next project.</span>
+                </h2>
+                <div className="dl-stage dl-seen">
+                    <ProjectPreview />
                 </div>
-
             </section>
 
         </main>

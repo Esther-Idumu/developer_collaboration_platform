@@ -99,77 +99,54 @@ Automated backend tests are used to verify important application workflows and b
 
 ## Running Locally
 
-### Prerequisites
+Use two PowerShell terminals, both starting in the repository root (the folder containing `manage.py`). Use Python 3.13 and Node.js 22.18+ with npm.
 
-- Python
-- Node.js and npm
-- PostgreSQL
-- Git
+### First-time setup
 
-### Backend Setup
+In terminal 1, skip the first command if you already have a working `venv`.
 
-1. Clone the repository:
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-   ```bash
-   git clone <REPOSITORY_URL>
-   cd developer_collaboration_platform
-   ```
+Create a local `.env` beside `manage.py`. This command generates a random Django key and uses SQLite in `db.sqlite3`. If the file already exists, edit the missing settings manually.
 
-2. Create and activate a virtual environment:
+```powershell
+if (!(Test-Path .env)) {
+    $key = .\venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(50))"
+    @("SECRET_KEY=$key", "DEBUG=True", "DATABASE_URL=sqlite:///db.sqlite3") | Set-Content .env -Encoding ascii
+}
+.\venv\Scripts\python.exe manage.py migrate
+```
 
-   ```bash
-   python -m venv venv
-   ```
+To use PostgreSQL, set `DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/devlink` in `.env` before migrating. Substitute your credentials and create the database first. Keep `DEBUG=True` for local development only.
 
-   Windows:
+In terminal 2, install the frontend dependencies and point Vite at Django. If `frontend/.env.local` already exists, update its `VITE_API_URL` manually.
 
-   ```bash
-   venv\Scripts\activate
-   ```
+```powershell
+Set-Location frontend
+npm.cmd ci
+if (!(Test-Path .env.local)) {
+    "VITE_API_URL=http://127.0.0.1:8000/api" | Set-Content .env.local -Encoding ascii
+}
+```
 
-3. Install dependencies:
+### Start the app
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+In terminal 1 from the repository root, start Django.
 
-4. Configure your environment variables and PostgreSQL database connection.
+```powershell
+.\venv\Scripts\python.exe manage.py runserver
+```
 
-5. Apply database migrations:
+In terminal 2 from `frontend`, start Vite. On subsequent runs, enter that folder with `Set-Location frontend` first.
 
-   ```bash
-   python manage.py migrate
-   ```
+```powershell
+npm.cmd run dev -- --port 5173 --strictPort
+```
 
-6. Start the development server:
-
-   ```bash
-   python manage.py runserver
-   ```
-
-The backend will typically be available at `http://127.0.0.1:8000`.
-
-### Frontend Setup
-
-1. Navigate to the frontend directory:
-
-   ```bash
-   cd frontend
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-The frontend will typically be available at `http://localhost:5173`.
+Open [DevLink](http://localhost:5173). Keep both terminals running. With `EMAIL_HOST` unset, look in the Django terminal for the verification link after signing up. Press Ctrl+C in each terminal to stop the servers.
 
 ## Current Development Status
 

@@ -1,3 +1,4 @@
+import { Brand, MessagesPreview } from "../components/PublicPreview";
 
 import { useState } from "react";
 import { API_URL } from "../api/client";
@@ -170,9 +171,7 @@ function Login() {
 
                 <div className="login-form-container">
 
-                    <a href="/" className="login-brand">
-                        <span>Dev</span>Link
-                    </a>
+                    <Brand />
 
                     <div className="login-heading">
                         <p className="eyebrow">
@@ -346,77 +345,12 @@ function Login() {
                 </div>
             </section>
 
-            {/* Right side - DevLink visual */}
-            <section className="login-visual">
-
-                <div className="visual-content">
-
-                    <h2>
-                        Great projects
-                        <span>
-                            {" "}start with great people.
-                        </span>
-                    </h2>
-
-                    <div className="login-project-preview">
-
-                        <div className="preview-header">
-                            <span className="status-dot"></span>
-                            <span>
-                                OPEN FOR COLLABORATION
-                            </span>
-                        </div>
-
-                        <h3>
-                            AI Study Assistant
-                        </h3>
-
-                        <p>
-                            An intelligent study platform that helps
-                            students organize and improve their learning.
-                        </p>
-
-                        <div className="tech-stack">
-                            <span>React</span>
-                            <span>Django</span>
-                            <span>PostgreSQL</span>
-                        </div>
-
-                        <div className="preview-footer">
-
-                            <div className="avatars">
-                                <span>JD</span>
-                                <span>AM</span>
-                                <span>+2</span>
-                            </div>
-
-                            <span>
-                                2 roles open
-                            </span>
-
-                        </div>
-                    </div>
-
-                    <div className="visual-card developer-mini-card">
-
-                        <div className="mini-avatar">
-                            AM
-                        </div>
-
-                        <div>
-                            <strong>
-                                Frontend Developer
-                            </strong>
-
-                            <small>
-                                Ready to collaborate
-                            </small>
-                        </div>
-
-                        <span className="online-dot"></span>
-
-                    </div>
-
+            <section className="auth-visual" aria-label="DevLink preview">
+                <h2>
+                    Great projects <span>start with great people.</span>
+                </h2>
+                <div className="dl-stage dl-seen">
+                    <MessagesPreview />
                 </div>
             </section>
 

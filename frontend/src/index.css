@@ -34,6 +34,13 @@
   --font-semibold: 600;
   --font-bold: 700;
 
+  /* Layout */
+  --content-width: 1200px;
+  --page-gutter: clamp(12px, 3vw, 24px);
+  --panel-padding: clamp(12px, 2vw, 20px);
+  --card-gap: clamp(12px, 1.5vw, 16px);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+
   /* UI */
   --radius-xsm: 6px;
   --radius-sm: 6px;
@@ -71,3 +78,334 @@ p {
   margin: 0;
 }
 
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--indigo-accent);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  color: var(--indigo-accent);
+  font-size: 14px;
+  font-weight: var(--font-bold);
+  letter-spacing: 1.5px;
+}
+
+.login-page,
+.signup-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background-color: var(--surface);
+}
+
+.login-form-section,
+.signup-form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.5dvh, 32px) 24px;
+}
+
+@media (max-width: 900px) {
+  .login-page,
+  .signup-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .login-page .auth-visual,
+  .signup-page .auth-visual {
+    display: none;
+  }
+
+  .login-form .form-group input,
+  .signup-form .form-group input {
+    font-size: 16px;
+  }
+}
+
+/* Shared public page palette */
+.landing, .login-page, .signup-page {
+  color: var(--text);
+  --primary-blue: var(--indigo-accent);
+  --bg: #f4f4f2;
+  --text: #232433;
+  --text-secondary: #606171;
+  --border: #dedee5;
+  --indigo-accent: #51499e;
+  --indigo-hover: #665db0;
+  --indigo-light: #eeecf7;
+  --primary-blue-light: var(--indigo-light);
+  --primary-blue-lighter: var(--indigo-light);
+  --primary-blue-dark: var(--indigo-hover);
+}
+
+:is(.landing, .login-page, .signup-page) .dl-brand {
+    display: inline-block;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: 23px;
+    letter-spacing: -1px;
+    color: var(--text);
+}
+
+.dl-brand svg, .dl-brand span {
+    color: var(--indigo-accent);
+}
+
+.dl-brand svg {
+    width: auto;
+    height: .7em;
+    height: 1cap;
+    vertical-align: baseline;
+    margin-right: .02em;
+}
+
+
+:is(.login-page, .signup-page) .dl-brand {
+    margin-bottom: 28px;
+}
+
+:is(.login-page, .signup-page) a:hover {
+    --indigo-accent: var(--indigo-hover);
+    color: var(--indigo-hover);
+}
+
+:is(.login-page, .signup-page) form button[type="submit"] {
+    min-height: 48px;
+    border-radius: 12px;
+}
+
+.auth-visual {
+    display: grid;
+    place-content: center;
+    grid-template-columns: minmax(0, 530px);
+    padding: clamp(12px, 3dvh, 36px) 6%;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+.auth-visual h2 {
+    font-size: clamp(28px, min(3.5vw, 6dvh), 52px);
+    letter-spacing: -.055em;
+    line-height: 1.06;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.auth-visual .dl-stage {
+    padding-block: clamp(20px, 5dvh, 58px);
+}
+
+.signup-page .dl-stage {
+    padding-bottom: 76px;
+}
+
+@media (max-height: 660px) {
+    :is(.login-page, .signup-page) .dl-brand {
+        margin-bottom: 14px;
+    }
+
+    :is(.login-page, .signup-page) :is(.login-heading, .signup-heading) {
+        margin-bottom: 16px;
+    }
+
+    :is(.login-page, .signup-page) h1 {
+        font-size: 28px;
+        margin-bottom: 0;
+    }
+
+    :is(.login-page, .signup-page) .eyebrow {
+        margin-bottom: 6px;
+    }
+
+    :is(.login-page, .signup-page) :is(.login-prompt, .signup-prompt) {
+        margin-top: 14px;
+    }
+
+    .auth-visual .dl-paper {
+        padding: 18px;
+    }
+
+    .auth-visual .dl-paper h3 {
+        margin-top: 12px;
+    }
+
+    .auth-visual .dl-chat > :is(.dl-reply, .dl-mine) {
+        margin-top: 12px;
+    }
+}
+
+@media (max-height: 520px) {
+    :is(.login-page, .signup-page) .eyebrow {
+        display: none;
+    }
+
+    .signup-page .signup-form .form-group {
+        gap: 4px;
+    }
+
+    :is(.login-page, .signup-page) form {
+        gap: 8px;
+    }
+
+    :is(.login-page, .signup-page) .form-group input {
+        padding-block: 9px;
+    }
+
+    .auth-visual h2 {
+        display: none;
+    }
+}
+
+.auth-visual h2 span {
+    color: var(--indigo-accent);
+}
+
+@media (max-width: 520px) {
+    :is(.landing, .login-page, .signup-page) .dl-brand { font-size: 20px; }
+}
+
+/* Project and team previews */
+.dl-row, .dl-members, .dl-skills, .dl-reply, .dl-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dl-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    padding: 58px 6%;
+    isolation: isolate;
+}
+
+.dl-stage::before {
+    content: "";
+    position: absolute;
+    inset: -8% -4%;
+    z-index: -2;
+    background: radial-gradient(#aaa6c4 1px, transparent 1.4px) center / 18px 18px;
+    mask-image: radial-gradient(ellipse, black 34%, transparent 72%);
+}
+
+.dl-stack, .dl-stage > article {
+    width: min(100%, 450px);
+    position: relative;
+}
+
+.dl-stack::before, .dl-stack::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #e0dfee;
+    border: 1px solid #d3d1e0;
+    border-radius: 20px;
+    transform: rotate(-8deg);
+    z-index: -1;
+}
+
+.dl-stack::after {
+    transform: rotate(6deg);
+    background: #faf9ff;
+}
+
+.dl-paper, .dl-note {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 22px 56px #28244214, 0 3px 8px #28244208;
+    padding: clamp(20px, 2.2vw, 32px);
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.dl-row {
+    justify-content: space-between;
+    color: var(--text-secondary);
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.dl-paper h3 {
+    font-size: clamp(21px, 2vw, 27px);
+    margin: 24px 0 12px;
+    letter-spacing: -.04em;
+}
+
+.dl-paper p, .dl-note p {
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.dl-skills {
+    margin: 20px 0;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.dl-paper .skill-tag {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.dl-rule {
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.dl-rule a {
+    font-size: 13px;
+}
+
+.dl-members .avatar + .avatar {
+    margin-left: -19px;
+    outline: 2px solid white;
+}
+
+.dl-note {
+    position: absolute;
+    right: -6%;
+    top: calc(100% - 4px);
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 13px;
+}
+
+.dl-reply {
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+.dl-chat .dl-mine {
+    margin: 20px 0 0 auto;
+    width: fit-content;
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 16px 16px 4px 16px;
+    background: var(--indigo-light);
+    color: var(--indigo-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.landing) { scroll-behavior: smooth; }
+    .dl-seen .dl-paper, .dl-seen .dl-note, .dl-seen .dl-skills > *,
+    .dl-seen .application-status, .dl-seen .dl-chat > p, .dl-seen .dl-reply {
+        animation: dl-arrive .6s cubic-bezier(.2,.8,.25,1) backwards;
+    }
+    .dl-seen .dl-skills > :first-child { animation-delay: .3s; }
+    .dl-seen .dl-skills > :nth-child(2) { animation-delay: .45s; }
+    .dl-seen .dl-skills > :last-child { animation-delay: .6s; }
+    .dl-seen .dl-note { animation-delay: 1s; }
+    .dl-seen .application-status { animation-delay: 1.6s; }
+    .dl-seen .dl-reply { animation-delay: .4s; }
+    .dl-seen .dl-chat > p { animation-delay: 1.4s; }
+    .dl-seen .dl-reply:last-child { animation-delay: 2.4s; }
+}
+
+@keyframes dl-arrive {
+    from { opacity: 0; transform: translateY(22px) scale(.975); }
+    to { opacity: 1; transform: none; }
+}

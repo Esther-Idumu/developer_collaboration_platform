@@ -83,7 +83,7 @@ function Home() {
 
             {/* Hidden when there is nobody to suggest yet */}
             {(developers.isLoading || developers.error || developers.data.length > 0) && (
-                <SectionCard title="Developers you may work with" linkTo="/developers" linkLabel="View all">
+                <SectionCard title="Developers you may work with">
                     {developers.isLoading && <Message>Loading developers...</Message>}
 
                     {developers.error && (

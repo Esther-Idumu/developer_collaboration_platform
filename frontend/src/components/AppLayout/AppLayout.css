@@ -1,19 +1,22 @@
 .app-layout {
     display: flex;
     height: 100vh;
+    height: 100dvh;
 }
 
 .main-area {
     flex: 1;
     min-width: 0;
     height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
     background-color: var(--bg);
 }
 
 .page-content {
     max-width: 1320px;
-    padding: 24px;
+    padding: var(--page-gutter);
+    margin-inline: auto;
 }
 
 .main-area-chat {
@@ -26,5 +29,6 @@
     flex: 1;
     min-height: 0;
     max-width: none;
+    margin-inline: 0;
     padding: 12px;
 }
