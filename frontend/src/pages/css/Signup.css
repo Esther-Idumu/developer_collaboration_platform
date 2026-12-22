@@ -1,0 +1,261 @@
+/* =========================
+   RIGHT — SIGNUP FORM
+   ========================= */
+
+.signup-form-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+
+/* Heading */
+
+.signup-heading {
+    margin-bottom: 26px;
+}
+
+.signup-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+.signup-heading h1 {
+    margin-bottom: 8px;
+
+    color: var(--text);
+
+    font-size: 2.2rem;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+
+.signup-heading > p:last-child {
+    max-width: 390px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+
+/* Form */
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.signup-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.signup-form .form-group label {
+    color: var(--text);
+
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+
+/* Inputs */
+
+.signup-form .form-group input {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    background-color: var(--surface);
+
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.signup-form .form-group input::placeholder {
+    color: var(--text-secondary);
+}
+
+.signup-form .form-group input:focus {
+    border-color: var(--primary-blue);
+
+    box-shadow: 0 0 0 3px var(--primary-blue-light);
+}
+
+
+/* Signup button */
+
+.signup-button {
+    width: 100%;
+
+    margin-top: 4px;
+    padding: 13px 18px;
+
+    border: none;
+    border-radius: var(--radius-lg);
+
+    background-color: var(--indigo-accent);
+    color: var(--surface);
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.signup-button:hover:not(:disabled) {
+    background-color: var(--primary-blue-dark);
+    transform: translateY(-1px);
+}
+
+
+/* Login prompt */
+
+.login-prompt {
+    margin-top: 24px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+.login-prompt a {
+    color: var(--primary-blue);
+
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-prompt a:hover {
+    color: var(--primary-blue-dark);
+}
+
+/* =========================
+   FORM FEEDBACK
+   ========================= */
+
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper input {
+    padding-right: 48px !important;
+}
+
+.password-input-wrapper input.input-error {
+    border-color: #DC2626;
+}
+
+.password-input-wrapper input.input-error:focus {
+    border-color: #DC2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.input-error {
+    border-color: #DC2626 !important;
+}
+
+.input-error:focus {
+    border-color: #DC2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+}
+
+
+/* Password toggle */
+
+.password-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+
+    transform: translateY(-50%);
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: var(--text);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+
+/* Field errors */
+
+.field-error {
+    margin: 1px 0 0;
+
+    color: #DC2626;
+
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+
+/* General form error */
+
+.form-error {
+    margin: 2px 0 0;
+
+    color: #DC2626;
+
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+
+/* Disabled button */
+
+.signup-button:disabled {
+    opacity: 0.7;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+.signup-button:disabled:hover {
+    background-color: var(--indigo-accent);
+
+    transform: none;
+}

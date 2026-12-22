@@ -1,0 +1,145 @@
+.home {
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-gutter);
+    container-type: inline-size;
+}
+
+/* My Projects rows: a line above the first row, none under the last */
+.my-projects-list {
+    border-top: 1px solid var(--border);
+}
+
+.my-projects-list .project-row:last-child {
+    border-bottom: none;
+}
+
+/* Featured projects: 3 across on desktop */
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--card-gap);
+}
+
+.featured-grid .project-card {
+    max-width: none;
+}
+
+/* Developers: 4 across on desktop */
+.developer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--card-gap);
+}
+
+.developer-grid .developer-card {
+    max-width: none;
+}
+
+/* "No projects" state */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 32px 16px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.empty-state-title {
+    font-size: 15px;
+    font-weight: var(--font-semibold);
+}
+
+.empty-state-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.empty-state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.home .section-card {
+    padding: var(--panel-padding);
+    overflow-wrap: anywhere;
+}
+
+.home .section-card-header {
+    margin-bottom: 16px;
+}
+
+.home .section-card-title {
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+}
+
+.home .section-card-link,
+.home .project-card-link {
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: var(--font-semibold);
+}
+
+.home .project-card-footer {
+    margin-top: auto;
+}
+
+.home .skill-tag {
+    max-width: 100%;
+    white-space: normal;
+}
+
+.home .project-card,
+.home .developer-card {
+    padding: var(--card-gap);
+    box-shadow: none;
+}
+
+.home .project-card:focus-within,
+.home .developer-card:focus-within,
+.home .project-card:hover,
+.home .developer-card:hover {
+    border-color: var(--status-blue);
+    box-shadow: var(--shadow-card);
+}
+
+@container (max-width: 1000px) {
+    .developer-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 880px) {
+    .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 740px) {
+    .developer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 580px) {
+    .featured-grid,
+    .developer-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home .project-row {
+        padding-inline: 0;
+        gap: 8px;
+    }
+
+    .home .section-card-title {
+        font-size: 16px;
+    }
+}

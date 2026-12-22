@@ -1,18 +1,18 @@
 import { useMemo, useState } from "react";
-import Tabs from "../components/Tab/Tabs";
-import SearchInput from "../components/SearchInput/SearchInput";
-import ApplicationRow from "../components/ApplicationRow/ApplicationRow";
-import ApplicationFilters from "../components/ApplicationFilters/ApplicationFilters";
-import ApplicationModal from "../components/ApplicationModal/ApplicationModal";
-import { useFetch } from "../hooks/useFetch";
+import Tabs from "../../components/Tab/Tabs";
+import SearchInput from "../../components/SearchInput/SearchInput";
+import ApplicationRow from "../../components/ApplicationRow/ApplicationRow";
+import ApplicationFilters from "../../components/ApplicationFilters/ApplicationFilters";
+import ApplicationModal from "../../components/ApplicationModal/ApplicationModal";
+import { useFetch } from "../../hooks/useFetch";
 import {
     getReceivedApplications,
     getSentApplications,
     markApplicationViewed,
     decideApplication,
     withdrawApplication,
-} from "../api/endpoints";
-import "./Applications.css";
+} from "../../api/endpoints";
+import "../css/Applications.css";
 
 const TABS = [
     { id: "received", label: "Received" },

@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import { getChats, getProjectChat } from "../api/endpoints";
-import { usePolling } from "../hooks/usePolling";
-import ChatList from "../components/chat/ChatList";
-import ChatThread from "../components/chat/ChatThread";
-import MembersPanel from "../components/chat/MembersPanel";
-import "./Messages.css";
+import { useAuth } from "../../context/AuthContext";
+import { getChats, getProjectChat } from "../../api/endpoints";
+import { usePolling } from "../../hooks/usePolling";
+import ChatList from "../../components/chat/ChatList";
+import ChatThread from "../../components/chat/ChatThread";
+import MembersPanel from "../../components/chat/MembersPanel";
+import "../css/Messages.css";
 
 const WIDE_SCREEN = "(min-width: 901px)";
 const ROOMY_SCREEN = "(min-width: 1281px)";

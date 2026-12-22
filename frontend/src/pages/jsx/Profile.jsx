@@ -1,19 +1,19 @@
 import { useCallback, useState } from "react";
 import { useParams } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import { useFetch } from "../hooks/useFetch";
-import { getProfile, getUserProjects } from "../api/endpoints";
-import { formatMonthYear } from "../utils/format";
-import PageHeader from "../components/PageHeader/PageHeader";
-import SectionCard from "../components/SectionCard/SectionCard";
-import PersonalInfoCard from "../components/profile/PersonalInfoCard";
-import AboutSkillsCard from "../components/profile/AboutSkillsCard";
-import EditProfileModal from "../components/profile/EditProfileModal";
-import Avatar from "../components/ui/Avatar/Avatar";
-import Button from "../components/ui/Button/Button";
-import OwnershipBadge from "../components/ui/OwnershipBadge/OwnershipBadge";
-import StatusPill from "../components/ui/StatusPill/StatusPill";
-import "./Profile.css";
+import { useAuth } from "../../context/AuthContext";
+import { useFetch } from "../../hooks/useFetch";
+import { getProfile, getUserProjects } from "../../api/endpoints";
+import { formatMonthYear } from "../../utils/format";
+import PageHeader from "../../components/PageHeader/PageHeader";
+import SectionCard from "../../components/SectionCard/SectionCard";
+import PersonalInfoCard from "../../components/profile/PersonalInfoCard";
+import AboutSkillsCard from "../../components/profile/AboutSkillsCard";
+import EditProfileModal from "../../components/profile/EditProfileModal";
+import Avatar from "../../components/ui/Avatar/Avatar";
+import Button from "../../components/ui/Button/Button";
+import OwnershipBadge from "../../components/ui/OwnershipBadge/OwnershipBadge";
+import StatusPill from "../../components/ui/StatusPill/StatusPill";
+import "../css/Profile.css";
 
 function Message({ children, error = false }) {
     return (

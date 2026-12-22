@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { addProjectRole, createProject, getRoles, getSkills } from "../api/endpoints";
-import Button from "../components/ui/Button/Button";
-import PageHeader from "../components/PageHeader/PageHeader";
-import "../components/profile/ProfileEdit.css";
-import "./CreateProject.css";
+import { addProjectRole, createProject, getRoles, getSkills } from "../../api/endpoints";
+import Button from "../../components/ui/Button/Button";
+import PageHeader from "../../components/PageHeader/PageHeader";
+import "../../components/profile/ProfileEdit.css";
+import "../css/CreateProject.css";
 
 let nextRowKey = 1;
 

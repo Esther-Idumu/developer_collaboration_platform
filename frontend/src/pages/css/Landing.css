@@ -1,0 +1,204 @@
+.landing {
+    background: var(--bg);
+    color: var(--text);
+    --inset: max(7vw, (100% - var(--content-width)) / 2);
+}
+
+.landing a {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.landing a:not(.dl-button):hover {
+    color: var(--indigo-hover);
+    --indigo-accent: var(--indigo-hover);
+}
+
+.dl-header, .dl-header nav, .dl-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dl-header {
+    position: absolute;
+    inset: 0 0 auto;
+    justify-content: space-between;
+    padding: 28px var(--inset);
+    z-index: 2;
+}
+
+.dl-header nav, .dl-actions {
+    gap: 26px;
+}
+
+.dl-header nav > a:first-child {
+    color: var(--text);
+}
+
+.landing .dl-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: var(--indigo-accent);
+    color: var(--surface);
+    padding: 0 24px;
+    min-height: 50px;
+    border-radius: 12px;
+    transition: background 180ms;
+}
+
+.landing .dl-button:hover {
+    background: var(--indigo-hover);
+}
+
+.dl-header .dl-button {
+    min-height: 42px;
+    padding-inline: 18px;
+}
+
+.dl-rail {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 1.5vw;
+    z-index: 3;
+}
+
+.dl-rail a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 32px;
+    position: relative;
+}
+
+.dl-rail a::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #bcbcc7;
+}
+
+.dl-rail a[aria-current]::after {
+    background: var(--indigo-accent);
+    box-shadow: 0 0 0 5px var(--indigo-light);
+}
+
+.dl-rail span {
+    position: absolute;
+    right: 100%;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 8px;
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dl-rail a:is(:hover, :focus-visible) span {
+    opacity: 1;
+}
+
+.dl-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 5%;
+    min-height: 88svh;
+    padding: 96px var(--inset);
+}
+
+#discover {
+    min-height: 100svh;
+    padding-top: 144px;
+}
+
+#apply, .dl-end {
+    background: #ebeaf0;
+}
+
+#apply .dl-copy {
+    order: 1;
+}
+
+.landing :is(h1,h2) {
+    font-size: clamp(44px, 5.45vw, 78px);
+    letter-spacing: -.064em;
+    line-height: 1.03;
+}
+
+.landing h2 {
+    font-size: clamp(38px, 4.55vw, 66px);
+    margin-top: 20px;
+}
+
+.landing em {
+    color: var(--indigo-accent);
+    font-style: normal;
+}
+
+.dl-copy > p, .dl-end p {
+    max-width: 440px;
+    margin: 24px 0 32px;
+    color: var(--text-secondary);
+    font-size: clamp(17px, 1.4vw, 20px);
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.dl-application p {
+    margin: 10px 0 24px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.dl-end {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 96px 6%;
+    min-height: 75svh;
+}
+
+.dl-end > a:last-child {
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .dl-rail { display: none; }
+    .dl-scene {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-block: 68px;
+        align-content: center;
+    }
+
+    #discover { padding-block: 122px 84px; }
+    #apply .dl-copy { order: 0; }
+    .dl-copy { text-align: center; }
+    .dl-copy > p { margin: 18px auto 24px; }
+    .dl-actions { justify-content: center; }
+    .landing h1 { font-size: min(11vw, 68px); }
+    .landing h2 { font-size: min(10vw, 56px); }
+    .dl-stage { padding: 32px 2%; }
+}
+
+@media (max-width: 520px) {
+    .landing { --inset: 5%; }
+    .dl-header { padding-block: 18px; }
+    .dl-header nav, .dl-actions { gap: 14px; }
+    .landing .dl-button { padding-inline: 14px; gap: 6px; }
+    .dl-note { right: -2%; padding: 12px; font-size: 12px; }
+    .dl-stage::before { inset-inline: 0; }
+    .dl-paper { padding: 18px; }
+    .dl-stack::before { transform: rotate(-4deg); }
+    .dl-stack::after { transform: rotate(3deg); }
+}

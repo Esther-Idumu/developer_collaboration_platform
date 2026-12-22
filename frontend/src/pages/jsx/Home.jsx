@@ -1,11 +1,11 @@
-import SectionCard from "../components/SectionCard/SectionCard";
-import ProjectRow from "../components/ProjectRow/ProjectRow";
-import ProjectCard from "../components/ProjectCard/ProjectCard";
-import DeveloperCard from "../components/DeveloperCard/DeveloperCard";
-import Button from "../components/ui/Button/Button";
-import { useFetch } from "../hooks/useFetch";
-import { getMyProjects, getOpenProjects, getSuggestedDevelopers } from "../api/endpoints";
-import "./Home.css";
+import SectionCard from "../../components/SectionCard/SectionCard";
+import ProjectRow from "../../components/ProjectRow/ProjectRow";
+import ProjectCard from "../../components/ProjectCard/ProjectCard";
+import DeveloperCard from "../../components/DeveloperCard/DeveloperCard";
+import Button from "../../components/ui/Button/Button";
+import { useFetch } from "../../hooks/useFetch";
+import { getMyProjects, getOpenProjects, getSuggestedDevelopers } from "../../api/endpoints";
+import "../css/Home.css";
 
 const MY_PROJECTS_LIMIT = 5;
 const FEATURED_LIMIT = 6;
@@ -83,7 +83,7 @@ function Home() {
 
             {/* Hidden when there is nobody to suggest yet */}
             {(developers.isLoading || developers.error || developers.data.length > 0) && (
-                <SectionCard title="Developers you may work with" linkTo="/developers" linkLabel="View all">
+                <SectionCard title="Developers you may work with">
                     {developers.isLoading && <Message>Loading developers...</Message>}
 
                     {developers.error && (

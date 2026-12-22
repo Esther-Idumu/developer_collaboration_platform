@@ -6,7 +6,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 12px 24px;
+    padding: 12px var(--page-gutter);
     background-color: var(--surface);
     border-bottom: 1px solid var(--border);
 }
@@ -14,6 +14,7 @@
 .search {
     position: relative;
     flex: 1;
+    min-width: 0;
     max-width: 560px;
 }
 
@@ -103,7 +104,8 @@
     top: calc(100% + 8px);
     right: 0;
     z-index: 30;
-    min-width: 220px;
+    width: min(248px, 88vw);
+    overflow-wrap: anywhere;
     padding: 6px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -155,4 +157,15 @@
 .profile-menu-item-danger:hover {
     background: #FEF2F2;
     color: #B91C1C;
+}
+
+@media (max-width: 600px) {
+    .top-bar {
+        gap: 6px;
+    }
+
+    .search input {
+        font-size: 16px;
+        min-height: 40px;
+    }
 }
