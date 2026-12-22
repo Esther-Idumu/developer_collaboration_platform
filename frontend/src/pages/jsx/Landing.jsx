@@ -1,6 +1,7 @@
+import Brand from "../../components/Brand/Brand";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Brand, ProjectPreview, MessagesPreview } from "../../components/PublicPreview";
+import { ProjectPreview, MessagesPreview } from "../../components/PublicPreview";
 import ApplicationStatusPill from "../../components/ui/ApplicationStatusPill/ApplicationStatusPill";
 import "../css/Landing.css";
 

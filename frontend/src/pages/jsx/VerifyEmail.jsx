@@ -1,3 +1,4 @@
+import Brand from "../../components/Brand/Brand";
 import { useEffect, useState } from "react";
 import { API_URL } from "../../api/client";
 import { useParams, useNavigate } from "react-router-dom";
@@ -53,9 +54,7 @@ function VerifyEmail() {
 
             <div className="verify-email-card">
 
-                <a href="/" className="verify-email-brand">
-                    <span>Dev</span>Link
-                </a>
+                <Brand />
 
                 {status === "verifying" && (
                     <>

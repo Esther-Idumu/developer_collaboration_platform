@@ -23,8 +23,8 @@
     font-size: var(--font-header);
 }
 
-.sidebar-header span {
-    color: var(--indigo-accent);
+.sidebar-header .dl-brand {
+    font-size: inherit;
 }
 
 .close-sidebar {

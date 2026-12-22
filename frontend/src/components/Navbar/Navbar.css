@@ -15,18 +15,8 @@
     border-bottom: 1px solid var(--border);
 }
 
-/* Brand */
-
-.nav-brand a {
-    color: var(--text);
-    font-size: 1.25rem;
-    font-weight: 700;
-    text-decoration: none;
-    letter-spacing: -0.5px;
-}
-
-.nav-brand span {
-    color: var(--indigo-accent);
+.navbar .dl-brand {
+    font-size: 20px;
 }
 
 /* Navigation links */

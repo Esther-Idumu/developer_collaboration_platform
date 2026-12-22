@@ -1,4 +1,5 @@
-import { Brand, MessagesPreview } from "../../components/PublicPreview";
+import Brand from "../../components/Brand/Brand";
+import { MessagesPreview } from "../../components/PublicPreview";
 
 import { useState } from "react";
 import { API_URL } from "../../api/client";

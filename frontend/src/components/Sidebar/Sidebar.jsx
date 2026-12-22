@@ -1,3 +1,4 @@
+import Brand from "../Brand/Brand";
 import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -93,7 +94,7 @@ function Sidebar() {
         <aside className={`side-bar ${sideBarClosed ? "collapsed" : ""}`}>
 
             <div className="sidebar-header">
-                <h1><span>Dev</span>Link</h1>
+                <h1><Brand href={null} /></h1>
 
                 <button className="close-sidebar" type="button" aria-label={sideBarClosed ? "Open sidebar" : "Close sidebar"} aria-expanded={!sideBarClosed} onClick={() => setSideBarClosed(prev => !prev)}>
                     <svg xmlns="http://www.w3.org/2000/svg"

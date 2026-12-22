@@ -18,18 +18,8 @@
     box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
 }
 
-.check-email-brand {
-    display: inline-block;
+.check-email-card .dl-brand {
     margin-bottom: 40px;
-    color: var(--text);
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    text-decoration: none;
-}
-
-.check-email-brand span {
-    color: var(--indigo-accent);
 }
 
 .check-email-icon {
